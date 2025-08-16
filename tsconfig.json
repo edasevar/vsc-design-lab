@@ -1,0 +1,26 @@
+{
+	// Purpose: TS editor tooling only; esbuild handles the actual build.
+	"compilerOptions": {
+		"target": "ES2022",
+		"module": "commonjs",
+		"lib": [
+			"ES2022"
+		],
+		"moduleResolution": "node",
+		"types": [
+			"node",
+			"vscode"
+		],
+		"strict": true,
+		"skipLibCheck": true,
+		"forceConsistentCasingInFileNames": true,
+		"rootDir": "src",
+		"outDir": "out"
+	},
+	"include": [
+		"src/**/*.ts"
+	],
+	"exclude": [
+		"media/**"
+	]
+}

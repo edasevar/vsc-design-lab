@@ -1,0 +1,80 @@
+<!-- Purpose: Two-panel UI (left controls, right live preview demo) -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>VSCode Design Lab</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CSP tied to this webview's origin -->
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'none';
+               img-src @@csp_source@@ https:;
+               style-src @@csp_source@@ 'unsafe-inline';
+               script-src @@csp_source@@;
+               font-src @@csp_source@@;
+               connect-src @@csp_source@@;" />
+    <meta name="x-colors-template" content="@@colors_template@@" />
+    <link rel="stylesheet" href="@@styles_css@@" />
+    <link rel="stylesheet" href="@@preview_css@@" />
+  </head>
+  <body>
+    <div id="root">
+      <section id="left">
+        <header class="toolbar">
+          <input id="search" type="search" placeholder="Search colors / tokens / semantic..." />
+          <div class="btns">
+            <button data-action="useCurrent">Use Current</button>
+            <button data-action="startBlank">Blank</button>
+            <button data-action="import">Import...</button>
+            <button data-action="export.json">Export JSON</button>
+            <button data-action="export.css">Export CSS</button>
+            <button data-action="export.vsix">Export VSIX</button>
+          </div>
+          <nav class="tabs">
+            <button class="tab active" data-tab="colors">Colors</button>
+            <button class="tab" data-tab="tokens">Tokens</button>
+            <button class="tab" data-tab="semantic">Semantic</button>
+          </nav>
+        </header>
+
+        <div id="panel-colors" class="panel active">
+          <div id="colors"></div>
+        </div>
+        <div id="panel-tokens" class="panel" hidden>
+          <div id="tokens"></div>
+          <button id="add-token">+ Add token rule</button>
+        </div>
+        <div id="panel-semantic" class="panel" hidden>
+          <div id="semantic"></div>
+          <button id="add-semantic">+ Add semantic token</button>
+        </div>
+      </section>
+
+      <section id="right">
+        <div class="workbench">
+          <div class="titlebar">Title Bar</div>
+          <div class="activitybar" data-key="activityBar.background">
+            <div class="badge" data-key="activityBarBadge.background">3</div>
+          </div>
+          <div class="sidebar" data-key="sideBar.background">
+            <div class="section" data-key="sideBarSectionHeader.background">Explorer</div>
+            <ul class="list" data-key="list.activeSelectionBackground">
+              <li class="item selected">index.ts</li>
+              <li class="item">app.ts</li>
+            </ul>
+          </div>
+          <div class="editor">
+            <div class="tabs" data-key="editorGroupHeader.tabsBackground">
+              <div class="tab active">app.ts</div><div class="tab">README.md</div>
+            </div>
+            <div class="gutter" data-key="editorGutter.background">1<br/>2<br/>3</div>
+            <pre class="code" data-key="editor.background"><span class="cursor" data-key="editorCursor.foreground"></span>function hello() {}</pre>
+          </div>
+          <div class="statusbar" data-key="statusBar.background">Status: OK</div>
+        </div>
+      </section>
+    </div>
+
+    <script src="@@app_js@@"></script>
+  </body>
+</>

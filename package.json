@@ -1,0 +1,100 @@
+{
+	"name": "vsc-design-lab",
+	"displayName": "VSC Design Lab",
+	"description": "Design VS Code themes with live preview, search, import/export (JSON/VSIX/CSS).",
+	"publisher": "edasevar",
+	"version": "1.1.0",
+	"engines": {
+		"vscode": "^1.103.0"
+	},
+	"categories": [
+		"Themes",
+		"Other"
+	],
+	"icon": "media/icon.png",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/edasevar/vsc-design-lab"
+	},
+	"activationEvents": [
+		"onCommand:designLab.open",
+		"onCommand:designLab.import",
+		"onCommand:designLab.export.json",
+		"onCommand:designLab.export.vsix",
+		"onCommand:designLab.export.css",
+		"onCommand:designLab.useCurrent",
+		"onCommand:designLab.blank"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "designLab.open",
+				"title": "VSC Design Lab: Open"
+			},
+			{
+				"command": "designLab.import",
+				"title": "VSC Design Lab: Import..."
+			},
+			{
+				"command": "designLab.export.json",
+				"title": "VSC Design Lab: Export as JSON"
+			},
+			{
+				"command": "designLab.export.vsix",
+				"title": "VSC Design Lab: Export as VSIX"
+			},
+			{
+				"command": "designLab.export.css",
+				"title": "VSC Design Lab: Export as CSS"
+			},
+			{
+				"command": "designLab.useCurrent",
+				"title": "VSC Design Lab: Use Current Theme"
+			},
+			{
+				"command": "designLab.blank",
+				"title": "VSC Design Lab: Create Blank Theme"
+			}
+		],
+		"configuration": {
+			"title": "VSC Design Lab",
+			"properties": {
+				"designLab.preview.applyToWorkspace": {
+					"type": "boolean",
+					"default": false,
+					"description": "If true, applies theme changes to the current workspace only. If false, changes apply to user settings. Requires reload."
+				}
+			}
+		}
+	},
+	"main": "./out/extension.js",
+	"files": [
+		"out/**",
+		"media/**",
+		"README.md",
+		"CHANGELOG.md",
+		"LICENSE",
+		"package.json"
+	],
+	"scripts": {
+		"compile": "esbuild src/extension.ts --bundle --external:vscode --external:jsonc-parser --platform=node --format=cjs --target=es2022 --outfile=out/extension.js",
+		"watch": "npm run compile -- --watch",
+		"build": "npm run compile",
+		"dev": "npm run watch",
+		"package:vsix": "vsce package",
+		"lint": "echo \"TODO: add ESLint\"",
+		"test": "echo \"(MVP) no tests yet\""
+	},
+	"devDependencies": {
+		"@types/node": "^24.3.0",
+		"@types/vscode": "^1.103.0",
+		"@vscode/vsce": "^3.6.0",
+		"esbuild": "^0.25.9",
+		"typescript": "^5.9.2"
+	},
+	"dependencies": {
+		"jsonc-parser": "3.3.1",
+		"jszip": "3.10.1"
+	}
+}
